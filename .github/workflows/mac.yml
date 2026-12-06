@@ -1,0 +1,59 @@
+# يبني نسخة الماك (Apple Silicon + Intel) ويرفعها في صفحة الإصدار
+name: Build macOS
+
+on:
+  release:
+    types: [published]
+  push:
+    paths:
+      - 'mac/**'
+      - '.github/workflows/mac.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Show Swift version
+        run: swiftc --version
+
+      - name: Compile (Apple Silicon + Intel)
+        run: |
+          mkdir -p build
+          swiftc -O -swift-version 5 -parse-as-library -target arm64-apple-macos12.0 mac/AzkarNoor.swift -o build/AzkarNoor-arm64
+          swiftc -O -swift-version 5 -parse-as-library -target x86_64-apple-macos12.0 mac/AzkarNoor.swift -o build/AzkarNoor-x86_64
+
+      - name: Make AzkarNoor.app
+        run: |
+          APP="build/Azkar Noor.app"
+          mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+          lipo -create build/AzkarNoor-arm64 build/AzkarNoor-x86_64 -output "$APP/Contents/MacOS/AzkarNoor"
+          cp mac/Info.plist "$APP/Contents/Info.plist"
+          mkdir -p build/AppIcon.iconset
+          for s in 16 32 128 256 512; do
+            sips -z $s $s mac/icon-1024.png --out build/AppIcon.iconset/icon_${s}x${s}.png >/dev/null
+            d=$((s*2))
+            sips -z $d $d mac/icon-1024.png --out build/AppIcon.iconset/icon_${s}x${s}@2x.png >/dev/null
+          done
+          iconutil -c icns build/AppIcon.iconset -o "$APP/Contents/Resources/AppIcon.icns"
+          codesign --force --deep -s - "$APP"
+          codesign --verify --verbose "$APP"
+          cd build && ditto -c -k --keepParent "Azkar Noor.app" AzkarNoor-mac.zip
+
+      - name: Keep a copy (every build)
+        uses: actions/upload-artifact@v4
+        with:
+          name: AzkarNoor-mac
+          path: build/AzkarNoor-mac.zip
+
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/AzkarNoor-mac.zip
