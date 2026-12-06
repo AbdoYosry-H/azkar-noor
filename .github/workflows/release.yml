@@ -1,0 +1,40 @@
+name: Build and Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Build AzkarNoor.exe
+        shell: cmd
+        run: |
+          set "CSC=%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          "%CSC%" /nologo /target:winexe /platform:anycpu /optimize+ /codepage:65001 /out:AzkarNoor.exe /win32icon:src\app.ico /win32manifest:src\app.manifest /resource:src\app.ico,AzkarNoor.app.ico /reference:System.dll /reference:System.Core.dll /reference:System.Drawing.dll /reference:System.Windows.Forms.dll src\AzkarNoor.cs
+
+      - name: Zip it
+        shell: pwsh
+        run: Compress-Archive -Path AzkarNoor.exe -DestinationPath AzkarNoor.zip
+
+      - name: Keep a copy (manual runs)
+        uses: actions/upload-artifact@v4
+        with:
+          name: AzkarNoor
+          path: AzkarNoor.zip
+
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            AzkarNoor.zip
+            AzkarNoor.exe
