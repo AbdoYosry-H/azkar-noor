@@ -6,8 +6,9 @@
 
 **تذكير بالأذكار لويندوز — خفيف، أنيق، وبدون إنترنت**
 
-[![تحميل](https://img.shields.io/badge/تحميل_البرنامج-Download-2ea44f?style=for-the-badge)](../../releases/latest/download/AzkarNoor.zip)
+[![Download](https://img.shields.io/badge/Download-AzkarNoor.zip-2ea44f?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/AbdoYosry-H/azkar-noor/releases/latest/download/AzkarNoor.zip)
 
+**[⬇️ اضغط هنا لتحميل البرنامج](https://github.com/AbdoYosry-H/azkar-noor/releases/latest/download/AzkarNoor.zip)**
 </div>
 
 ---
