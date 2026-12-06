@@ -8,24 +8,32 @@
 
 [![Download](https://img.shields.io/badge/Download-AzkarNoor.zip-2ea44f?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/AbdoYosry-H/azkar-noor/releases/latest/download/AzkarNoor.zip)
 
-**[⬇️ اضغط هنا لتحميل البرنامج](https://github.com/AbdoYosry-H/azkar-noor/releases/latest/download/AzkarNoor.zip)**
+[![Download for Mac](https://img.shields.io/badge/Download-macOS-555?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/AbdoYosry-H/azkar-noor/releases/latest/download/AzkarNoor-mac.zip)
+
+**[⬇️ تحميل نسخة ويندوز](https://github.com/AbdoYosry-H/azkar-noor/releases/latest/download/AzkarNoor.zip)  •  [ تحميل نسخة الماك](https://github.com/AbdoYosry-H/azkar-noor/releases/latest/download/AzkarNoor-mac.zip)**
+
 </div>
-
-
-
-https://github.com/user-attachments/assets/d36c41ef-8fb5-418f-a07f-dae4782e4db4
-
 
 ---
 
 ## ⬇️ طريقة التحميل والتشغيل
 
-1. اضغط زر **تحميل البرنامج** بالأعلى (أو افتح صفحة [الإصدارات](../../releases/latest)).
+1. اضغط زر **تحميل البرنامج** بالأعلى (أو افتح صفحة [الإصدارات](https://github.com/AbdoYosry-H/azkar-noor/releases/latest)).
 2. فك الضغط عن الملف، وشغّل **AzkarNoor.exe** — لا يحتاج تثبيتًا ولا صلاحيات مدير.
 3. لو ظهرت رسالة **"Windows protected your PC"**: اضغط **More info** ثم **Run anyway**.
    هذه الرسالة تظهر لأي برنامج جديد غير موقّع رقميًا، والكود كله مفتوح هنا لمن أراد مراجعته.
 
 > للنقل لجهاز آخر: انسخ `AzkarNoor.exe` فقط. ولنقل الإعدادات انسخ معه مجلد `AzkarNoor-data`.
+
+## 🍎 نسخة الماك (macOS 12 أو أحدث)
+
+1. حمّل **AzkarNoor-mac.zip** من الزر بالأعلى، وافتحه، واسحب **Azkar Noor** إلى مجلد **Applications**.
+2. أول مرة فقط — لأن البرنامج مجاني وغير موقّع من Apple:
+   - **macOS 15 أو أحدث:** افتح البرنامج، ولما تظهر الرسالة اضغط **Done**، ثم افتح **إعدادات النظام ← الخصوصية والأمان**، وانزل لأسفل واضغط **Open Anyway**.
+   - **macOS 12 إلى 14:** اضغط على البرنامج بالزر الأيمن (أو Control + ضغطة) ← **Open** ← **Open**.
+3. البرنامج يعمل من **شريط القوائم أعلى الشاشة** (أيقونة الهلال)، ومنها تفتح النافذة أو توقف التذكير مؤقتًا.
+
+> الفروق عن نسخة ويندوز: على الماك يتأجل التذكير والشاشة مقفولة (بدل اكتشاف العروض بملء الشاشة)، والخطوط المتاحة هي خطوط الماك العربية.
 
 ## ✨ المميزات
 
@@ -57,7 +65,7 @@ https://github.com/user-attachments/assets/d36c41ef-8fb5-418f-a07f-dae4782e4db4
 
 **Azkar Noor** is a lightweight, offline Islamic remembrance (adhkar) reminder for Windows 10/11.
 
-- **Download:** [latest release](../../releases/latest) → unzip → run `AzkarNoor.exe`. No install, no admin rights.
+- **Download:** [latest release](https://github.com/AbdoYosry-H/azkar-noor/releases/latest) → unzip → run `AzkarNoor.exe`. No install, no admin rights.
 - If Windows shows *"Windows protected your PC"*, click **More info → Run anyway** (the app is not code-signed; the full source is in this repository).
 - **Features:** scheduled reminders, quiet hours, full-screen detection, 3 notification styles, adjustable display duration, 23 authentic adhkar with sources, 9 themes × 9 accent colors, statistics dashboard, Hijri date.
 - **Privacy:** fully offline, no network code, no data collection.
