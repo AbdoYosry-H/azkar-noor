@@ -11,6 +11,11 @@
 **[⬇️ اضغط هنا لتحميل البرنامج](https://github.com/AbdoYosry-H/azkar-noor/releases/latest/download/AzkarNoor.zip)**
 </div>
 
+
+
+https://github.com/user-attachments/assets/d36c41ef-8fb5-418f-a07f-dae4782e4db4
+
+
 ---
 
 ## ⬇️ طريقة التحميل والتشغيل
